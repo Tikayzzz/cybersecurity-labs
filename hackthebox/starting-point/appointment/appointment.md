@@ -11,6 +11,7 @@
 | Open port | `80/tcp` |
 | Service | HTTP — Apache httpd `2.4.38` |
 | Main vulnerability | SQL Injection (authentication bypass) |
+| Difficulty | Very Easy |
 
 ## Objective
 
@@ -34,7 +35,7 @@ nmap -Pn -sV -p- 10.129.96.240
 
 Only TCP port `80` was found open in the scan. The web service is Apache httpd version `2.4.38` running on Debian.
 
-![Nmap scan result](screenshots/01-nmap-scan.png)
+![Nmap scan result](appointment1.png)
 
 ### 2. Directory Enumeration with Gobuster
 
@@ -58,7 +59,7 @@ The scan found several directories that returned HTTP `301` redirects:
 
 These are likely static-asset directories. The screenshot does not show a discovered hidden administrative directory, so the next step is to inspect the web application itself.
 
-![Gobuster directory enumeration](screenshots/02-gobuster-directory-enumeration.png)
+![Gobuster directory enumeration](appointment2.png)
 
 ### 3. Inspect the Login Page
 
@@ -70,7 +71,7 @@ http://10.129.96.240/
 
 The page presents a login form with a username field and a password field.
 
-![Appointment login page](screenshots/03-login-page.png)
+![Appointment login page](appointment3.png)
 
 ### 4. Test for SQL Injection
 
@@ -102,7 +103,7 @@ Everything after `#` on that SQL line is treated as a comment by MySQL. This can
 
 The screenshot shows the username `admin'#` entered in the form and the application returning a successful login message.
 
-![Successful login and flag](screenshots/04-login-bypass-result.png)
+![Successful login and flag](flag.png)
 
 ### 5. Retrieve the Flag
 
@@ -135,9 +136,6 @@ e3d0796d002a446c0e622226f42e9672
 | 10 | What single character can comment out the rest of a line in MySQL? | `#` |
 | 11 | What is the first word returned by the webpage after the SQL injection login? | `Congratulations` |
 
-![HTB task answers 1–6](screenshots/05-task-answers-1-6.png)
-
-![HTB task answers 7–11](screenshots/06-task-answers-7-11.png)
 
 ## Key Findings
 
