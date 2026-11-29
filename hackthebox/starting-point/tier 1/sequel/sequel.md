@@ -141,4 +141,3 @@ SHOW tables;
 -- Display all columns and data inside a specific table
 SELECT * FROM config;
 ```
-```
